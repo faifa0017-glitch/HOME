@@ -1,0 +1,7 @@
+{
+  "name": "modern-one-web",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes --package=vite@6.4.6 -- vite preview --outDir . --host 127.0.0.1 --port 5173"
+  }
+}

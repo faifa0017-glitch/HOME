@@ -1,25 +1,106 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#17231f"><meta name="description" content="ชมบ้าน Modern 1 และ Modern 2 แบบ 360° เลือกดูทีละห้อง หรือเดินชมอิสระทั้งสองชั้น"><title>Modern Residence | ชมบ้าน 3D</title>  <script type="module" crossorigin src="./assets/index-C7bHsJUD.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DWtZGhal.css">
-</head><body>
-<main id="experience"><div id="stage" aria-label="มุมมองบ้านสามมิติ"></div>
-<section id="homes" hidden>
-  <header><span class="brand"><i class="brandmark" aria-hidden="true"></i> MODERN <b></b> RESIDENCE</span><span>ทัวร์บ้าน 3D</span></header>
-  <div class="collection">
-    <h1>เลือกบ้านที่อยากชม</h1>
-    <div class="houses">
-    </div>
-  </div>
-</section>
-<section hidden id="welcome" aria-labelledby="title">
-  <img class="cover" alt="ด้านหน้าของบ้าน Modern 1 พร้อมระเบียงและโรงจอดรถ">
-  <div class="veil"></div>
-  <header><span class="brand"><i class="brandmark" aria-hidden="true"></i> M1 <b></b> RESIDENCE</span><button class="ghost help" type="button">วิธีควบคุม <span>?</span></button></header>
-  <div class="intro"><div class="copy"><p class="eyebrow"><i></i> VIRTUAL HOUSE TOUR</p><h1 id="title">Modern <em>1</em></h1><p class="spec">บ้านสองชั้นสไตล์ Warm Modern <span>·</span> 3 ห้องนอน</p><button id="start" class="primary" type="button"><span class="enterIcon" aria-hidden="true">▷</span> เริ่มชมบ้าน</button><p id="status" aria-live="polite"></p></div>
-  <div class="gallery"><p>มุมมองภายใน</p><div id="tiles"></div></div></div>
-</section>
-<section id="hud" hidden aria-label="เครื่องมือเดินชมบ้าน"><div class="tourTools"><button id="pause" class="hudbtn" aria-label="พักการเดินชม">Ⅱ <span>พักการชม</span></button><button class="hudbtn" id="changeMode" type="button">เปลี่ยนโหมด</button></div><div class="mapbox"><button id="mapBtn" aria-expanded="false" aria-label="ขยายหรือย่อแปลนบ้าน"><div class="mapTitle"><span id="level"></span><b id="expand">⛶</b></div><div class="plan"><img id="plan" alt="แปลนชั้นปัจจุบัน"><i id="marker"></i></div><strong id="room"></strong></button></div><nav id="quickBar" aria-label="จุดชมบ้าน" hidden>
-  <div class="viewTitle"><strong id="viewName" aria-live="polite"></strong><button id="outside" type="button">ดูรอบบ้าน</button></div>
-  <div class="viewActions"><button id="previous" type="button">ก่อนหน้า</button><button id="chooseRoom" type="button">เลือกห้อง</button><button id="next" type="button">ถัดไป</button></div>
-</nav><div id="stick" aria-label="จอยเดิน"><i></i></div><p id="hint"></p></section>
-</main>
-<dialog id="modal"><div class="modalhead"><span class="brand">M1 RESIDENCE</span><button id="close" aria-label="ปิด">×</button></div><div id="content"></div></dialog></body></html>
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f7f3" />
+    <meta
+      name="description"
+      content="เลือกบ้านในคอลเลกชัน F DEV หมุนดูรอบบ้านแบบ 360° หรือเดินสำรวจภายในบ้าน 3D ได้ทุกห้อง"
+    />
+    <link rel="icon" type="image/svg+xml" href="./fdev.svg" />
+    <title>F DEV | ชมบ้าน 3D</title>
+    <script type="module" crossorigin src="./assets/index-B8Jtgovs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BF6e64I4.css">
+  </head>
+  <body>
+    <main id="experience">
+      <div id="stage" hidden aria-label="มุมมองบ้านสามมิติ"></div>
+      <header id="mast">
+        <div class="shell mastInner">
+          <div class="identity"><img src="./fdev.svg" alt="" width="36" height="36" />F DEV</div>
+          <a class="homeLink" href="./" hidden><i data-icon="left"></i>เลือกบ้าน</a>
+          <div class="utilities">
+            <button class="help"><i data-icon="help"></i>วิธีชมบ้าน</button>
+            <button id="expandPage" class="square" aria-label="เต็มหน้าจอ" title="เต็มหน้าจอ" hidden></button>
+          </div>
+        </div>
+      </header>
+      <section id="homes" hidden aria-labelledby="heading">
+        <div class="shell collection">
+          <div class="sectionTitle">
+            <div>
+              <p class="eyebrow" lang="en">Virtual house tour</p>
+              <h1 id="heading">เลือกบ้านที่อยากชม<span aria-hidden="true">.</span></h1>
+              <p class="lead">หมุนดูรอบบ้านแบบ 360° หรือเดินสำรวจแต่ละห้องได้อย่างอิสระ</p>
+            </div>
+            <div class="viewSwitch" role="group" aria-label="รูปแบบการแสดงผล">
+              <button data-layout="grid" title="แบบตาราง" aria-label="แบบตาราง" aria-pressed="true">
+                <i data-icon="grid"></i>
+              </button>
+              <button data-layout="list" title="แบบรายการ" aria-label="แบบรายการ" aria-pressed="false">
+                <i data-icon="list"></i>
+              </button>
+            </div>
+          </div>
+          <div class="houses" data-layout="grid"></div>
+          <p id="empty" role="status" hidden>ยังไม่มีแบบบ้านให้ชมในขณะนี้</p>
+        </div>
+      </section>
+      <section hidden id="welcome" aria-labelledby="title">
+        <img class="cover" alt="" />
+        <div class="intro shell">
+          <div class="copy">
+            <p class="eyebrow" lang="en">Virtual house tour</p>
+            <h1 id="title"></h1>
+            <p class="spec"></p>
+            <button id="start" class="primary">
+              <i data-icon="box"></i>เริ่มชมบ้าน<i data-icon="right"></i>
+            </button>
+          </div>
+          <div class="gallery">
+            <h2><i data-icon="gallery"></i>ภาพภายในบ้าน</h2>
+            <div id="tiles"></div>
+          </div>
+        </div>
+      </section>
+      <section id="hud" hidden aria-label="เครื่องมือเดินชมบ้าน">
+        <div class="tourTools">
+          <button id="pause" class="hudbtn" aria-label="พักการเดินชม" title="พักการชม">
+            <i data-icon="pause"></i><span>พักการชม</span>
+          </button>
+          <button class="hudbtn" id="changeMode"><i data-icon="mode"></i>เปลี่ยนโหมด</button>
+        </div>
+        <div class="mapbox">
+          <button id="mapBtn" aria-expanded="false" aria-label="ขยายหรือย่อแปลนบ้าน">
+            <span class="mapTitle"><span id="level"></span><i data-icon="expand"></i></span>
+            <span class="plan"><img id="plan" alt="แปลนชั้นปัจจุบัน" /><i id="marker"></i></span>
+            <strong id="room"></strong>
+          </button>
+        </div>
+        <nav id="quickBar" aria-label="จุดชมบ้าน" hidden>
+          <div class="viewTitle">
+            <strong id="viewName" aria-live="polite"></strong
+            ><button id="outside"><i data-icon="home"></i>ดูรอบบ้าน</button>
+          </div>
+          <div class="viewActions">
+            <button id="previous"><i data-icon="prev"></i>ก่อนหน้า</button>
+            <button id="chooseRoom"><i data-icon="map"></i>เลือกห้อง</button>
+            <button id="next">ถัดไป<i data-icon="next"></i></button>
+          </div>
+        </nav>
+        <div id="stick" aria-hidden="true"><i></i></div>
+        <p id="hint" role="status"></p>
+      </section>
+    </main>
+    <dialog id="modal" aria-labelledby="dialogTitle">
+      <div class="modalhead">
+        <span class="brand">F DEV</span
+        ><button id="close" class="square" aria-label="ปิด"><i data-icon="close"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <noscript>โปรดเปิด JavaScript เพื่อชมบ้าน 3D</noscript>
+  </body>
+</html>
